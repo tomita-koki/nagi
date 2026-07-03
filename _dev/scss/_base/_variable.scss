@@ -1,36 +1,51 @@
+@use '../_foundation/function' as *;
+
 $BREAKPOINT: 768px;
 
 :root {
   /* font */
-  --FONT_FAMILY: "Yu Gothic", sans-serif;
-  --FONT_JA: "Noto Sans JP", sans-serif;
-  --FONT_EN: "Inter", sans-serif;
-  --FONT_MONO: "JetBrains Mono", monospace;
+  --FONT_MINCHO: "Zen Old Mincho", serif;
+  --FONT_GOTHIC: "Zen Kaku Gothic New", sans-serif;
+  --FONT_GARAMOND: "Cormorant Garamond", serif;
 
-  /* color */
-  --COLOR_PRIMARY: #fff;
-  --COLOR_SECONDARY: #ddd;
-  --COLOR_FONT: #666666;
-  --COLOR_GRAY: #707070;
-  --COLOR_STRONG: #e11515;
-  --COLOR_BTN: #FDB0A3;
-  --COLOR_BTN2: #D88273;
-  --COLOR_BTN3: #B0D2E8;
-  --COLOR_BEIGE: #FEF4E7;
+  /* color - background */
+  --COLOR_WASHI: #f7f4ed;
+  --COLOR_PAPER: #fffdf8;
+  --COLOR_SAND: #efe9dc;
 
-  /* color - landing page */
-  --COLOR_BG: #FAFAF9;
-  --COLOR_DARK: #1A1A1A;
-  --COLOR_BORDER: #E5E5E3;
-  --COLOR_ACCENT: #3538CD;
-  --COLOR_ACCENT_DARK: #2d2eb3;
+  /* color - ink */
+  --COLOR_INK: #211e18;
+  --COLOR_INK_70: #4a443a;
+  --COLOR_INK_60: #544d42;
+  --COLOR_INK_55: #3b352d;
+  --COLOR_INK_45: #6b6357;
+
+  /* color - accent */
+  --COLOR_WOOD: #9a7b50;
+  --COLOR_GOLD: #b08a5a;
+  --COLOR_GOLD_SOFT: #d8b283;
+  --COLOR_GOLD_SOFT2: #e7c79a;
+
+  /* color - on dark */
+  --COLOR_CREAM: #f1ebe0;
+  --COLOR_CREAM_2: #f5f1e8;
+  --COLOR_CREAM_70: #cabfa9;
+  --COLOR_CREAM_70B: #a39a89;
 
   /* width */
-  --FONT_SIZE: #{px-to-rem(16)};
+  --FONT_SIZE: #{px-to-rem(15)};
+  --WIDTH_CONTENT: 1180px;
+  --WIDTH_CONTENT_NARROW: 1080px;
 
-  /* width */
-  --WIDTH_CONTENT: 1400px;
+  /* height */
+  --HEIGHT_NAV: #{px-to-rem(66)};
 
   /* margin */
   --MODULE_MARGIN: 24px;
+}
+
+@media screen and (min-width: $BREAKPOINT) {
+  :root {
+    --HEIGHT_NAV: #{px-to-rem(76)};
+  }
 }

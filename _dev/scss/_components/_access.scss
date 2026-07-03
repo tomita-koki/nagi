@@ -1,0 +1,226 @@
+@use '../_foundation/' as *;
+
+// Access / アクセス
+// =============================================================================
+
+// マップ
+// ---------------------------------------------------------------------------
+.access-map {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(12) px-to-rem(20) 0;
+
+  @include media-query {
+    padding: px-to-rem(24) px-to-rem(56) 0;
+  }
+}
+
+.access-map__box {
+  position: relative;
+  height: px-to-rem(240);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, #dde2d4 0 px-to-rem(13), #e6eadd px-to-rem(13) px-to-rem(26));
+
+  @include media-query {
+    height: px-to-rem(420);
+  }
+}
+
+.access-map__label {
+  font-family: 'Courier New', monospace;
+  font-size: px-to-rem(11);
+  letter-spacing: 0.16em;
+  color: #8a9180;
+
+  @include media-query {
+    font-size: px-to-rem(12);
+  }
+}
+
+.access-map__pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.access-map__pin-mark {
+  font-family: var(--FONT_MINCHO);
+  font-weight: 700;
+  font-size: px-to-rem(22);
+  color: var(--COLOR_INK);
+}
+
+.access-map__pin-stem {
+  width: px-to-rem(1);
+  height: px-to-rem(24);
+  background-color: var(--COLOR_INK);
+}
+
+.access-map__pin-dot {
+  width: px-to-rem(8);
+  height: px-to-rem(8);
+  border-radius: 50%;
+  background-color: var(--COLOR_WOOD);
+}
+
+// LOCATION / DIRECTIONS
+// ---------------------------------------------------------------------------
+.access-info {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(40) px-to-rem(20) px-to-rem(20);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(44);
+
+  @include media-query {
+    padding: px-to-rem(60) px-to-rem(56) px-to-rem(30);
+    grid-template-columns: 1fr 1fr;
+    gap: px-to-rem(64);
+  }
+}
+
+.access-info__label {
+  margin-bottom: px-to-rem(20);
+
+  @include media-query {
+    margin-bottom: px-to-rem(26);
+  }
+}
+
+.access-location__table {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  color: var(--COLOR_INK_55);
+}
+
+.access-location__row {
+  display: flex;
+  gap: px-to-rem(16);
+  padding: px-to-rem(16) 0;
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 12%, transparent);
+
+  &:last-child {
+    border-bottom: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 12%, transparent);
+  }
+}
+
+.access-location__label {
+  flex-shrink: 0;
+  width: px-to-rem(76);
+  color: var(--COLOR_WOOD);
+  font-size: px-to-rem(13);
+}
+
+.access-location__value {
+  line-height: 1.9;
+}
+
+.access-directions {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(24);
+
+  @include media-query {
+    gap: px-to-rem(30);
+  }
+}
+
+.access-directions__item {
+  display: flex;
+  gap: px-to-rem(18);
+
+  @include media-query {
+    gap: px-to-rem(20);
+  }
+}
+
+.access-directions__glyph {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(26);
+  line-height: 1;
+  color: var(--COLOR_WOOD);
+
+  @include media-query {
+    font-size: px-to-rem(30);
+  }
+}
+
+.access-directions__title {
+  font-weight: 500;
+  font-size: px-to-rem(16);
+  letter-spacing: 0.04em;
+  margin-bottom: px-to-rem(8);
+}
+
+.access-directions__text {
+  margin: 0;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_INK_60);
+}
+
+// 立ち寄りどころ（砂色ノート）
+// ---------------------------------------------------------------------------
+.access-nearby {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(20) px-to-rem(20) px-to-rem(64);
+
+  @include media-query {
+    padding: px-to-rem(50) px-to-rem(56) px-to-rem(100);
+  }
+}
+
+.access-nearby__box {
+  background-color: var(--COLOR_SAND);
+  padding: px-to-rem(28) px-to-rem(24);
+
+  @include media-query {
+    padding: px-to-rem(44) px-to-rem(48);
+  }
+}
+
+.access-nearby__title {
+  font-family: var(--FONT_MINCHO);
+  font-weight: 600;
+  font-size: px-to-rem(17);
+  letter-spacing: 0.06em;
+  color: var(--COLOR_INK);
+  margin-bottom: px-to-rem(20);
+}
+
+.access-nearby__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(24);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_INK_60);
+
+  @include media-query {
+    grid-template-columns: repeat(3, 1fr);
+    gap: px-to-rem(32);
+  }
+}
+
+.access-nearby__item-title {
+  font-family: var(--FONT_MINCHO);
+  font-weight: 500;
+  font-size: px-to-rem(15);
+  color: var(--COLOR_INK);
+  margin-bottom: px-to-rem(6);
+}

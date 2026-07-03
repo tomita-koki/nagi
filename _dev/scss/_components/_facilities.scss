@@ -1,0 +1,226 @@
+@use '../_foundation/' as *;
+
+// Facilities / 設備
+// =============================================================================
+
+// メイン設備（薪サウナ室）
+// ---------------------------------------------------------------------------
+.spa-feature {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(12) px-to-rem(20) 0;
+
+  @include media-query {
+    padding: px-to-rem(24) px-to-rem(56) 0;
+  }
+}
+
+.spa-feature__media {
+  height: px-to-rem(220);
+  background-image: url('../images/nagi/spa-sauna.jpg');
+  background-size: cover;
+  background-position: center;
+
+  @include media-query {
+    height: px-to-rem(440);
+  }
+}
+
+.spa-feature__content {
+  padding: px-to-rem(32) 0 px-to-rem(56);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(28);
+
+  @include media-query {
+    padding: px-to-rem(44) 0 px-to-rem(90);
+    grid-template-columns: 1fr 1fr;
+    gap: px-to-rem(48);
+  }
+}
+
+.spa-feature__head .eyebrow-label {
+  margin-bottom: px-to-rem(12);
+
+  @include media-query {
+    margin-bottom: px-to-rem(14);
+  }
+}
+
+.spa-feature__title {
+  margin: 0;
+  font-size: px-to-rem(26);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  @include media-query {
+    font-size: px-to-rem(36);
+  }
+}
+
+.spa-feature__text {
+  margin: 0 0 px-to-rem(20);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_INK_70);
+
+  @include media-query {
+    margin-bottom: px-to-rem(22);
+    font-size: px-to-rem(15);
+    line-height: 2.3;
+  }
+}
+
+.spa-feature__stats {
+  display: flex;
+  gap: px-to-rem(32);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  color: var(--COLOR_INK_60);
+
+  @include media-query {
+    gap: px-to-rem(40);
+  }
+}
+
+.spa-feature__stat-value {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(24);
+  color: var(--COLOR_INK);
+
+  @include media-query {
+    font-size: px-to-rem(26);
+  }
+}
+
+.spa-feature__stat-unit {
+  font-size: px-to-rem(13);
+}
+
+.spa-feature__stat-label {
+  margin-top: px-to-rem(4);
+}
+
+// 設備グリッド（砂色）
+// ---------------------------------------------------------------------------
+.spa-grid {
+  padding-block: px-to-rem(56);
+
+  @include media-query {
+    padding-block: px-to-rem(90);
+  }
+}
+
+.spa-grid__inner {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding-inline: px-to-rem(20);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(40);
+
+  @include media-query {
+    padding-inline: px-to-rem(56);
+    grid-template-columns: 1fr 1fr;
+    gap: px-to-rem(48);
+  }
+}
+
+.spa-card__media {
+  height: px-to-rem(200);
+  background-size: cover;
+  background-position: center;
+  margin-bottom: px-to-rem(20);
+
+  @include media-query {
+    height: px-to-rem(280);
+    margin-bottom: px-to-rem(24);
+  }
+
+  &--water-bath {
+    background-image: url('../images/nagi/spa-water-bath.jpg');
+  }
+
+  &--open-air {
+    background-image: url('../images/nagi/spa-open-air.jpg');
+  }
+
+  &--lounge {
+    background-image: url('../images/nagi/spa-lounge.jpg');
+  }
+
+  &--amenity {
+    background-image: url('../images/nagi/spa-amenity.jpg');
+  }
+}
+
+.spa-card__label {
+  margin-bottom: px-to-rem(10);
+}
+
+.spa-card__title {
+  margin: 0 0 px-to-rem(12);
+  font-size: px-to-rem(21);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+
+  @include media-query {
+    font-size: px-to-rem(24);
+  }
+}
+
+.spa-card__text {
+  margin: 0;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_INK_60);
+
+  @include media-query {
+    font-size: px-to-rem(14);
+    line-height: 2.1;
+  }
+}
+
+// アメニティ一覧
+// ---------------------------------------------------------------------------
+.spa-amenity {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(56) px-to-rem(20);
+
+  @include media-query {
+    padding: px-to-rem(90) px-to-rem(56);
+  }
+}
+
+.spa-amenity__label {
+  margin-bottom: px-to-rem(22);
+
+  @include media-query {
+    margin-bottom: px-to-rem(30);
+  }
+}
+
+.spa-amenity__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: px-to-rem(20);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  color: var(--COLOR_INK_55);
+
+  @include media-query {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.spa-amenity__item {
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 16%, transparent);
+  padding-top: px-to-rem(16);
+}

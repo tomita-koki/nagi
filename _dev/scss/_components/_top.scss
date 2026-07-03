@@ -1,0 +1,514 @@
+@use '../_foundation/' as *;
+
+// Top / Landing
+// =============================================================================
+
+// Hero
+// ---------------------------------------------------------------------------
+.top-hero {
+  // sticky ヘッダーの高さ（下線 1px 含む）を引いて、ヘッダー + MV でちょうど 100vh に収める
+  min-height: calc(100vh - var(--HEIGHT_NAV) - #{px-to-rem(1)});
+  min-height: calc(100svh - var(--HEIGHT_NAV) - #{px-to-rem(1)});
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(32) px-to-rem(20) px-to-rem(40);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(40);
+  align-content: center;
+  align-items: center;
+
+  // SP はヒーロー全体の背景として全画面に敷き、可読性のため墨色のスクリムを重ねる
+  @include media-query($_range: below) {
+    position: relative;
+    background-image: url('../images/nagi/top-hero.jpg');
+    background-size: cover;
+    background-position: center;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: color-mix(in srgb, var(--COLOR_INK) 45%, transparent);
+    }
+  }
+
+  @include media-query {
+    padding: px-to-rem(48) px-to-rem(56) px-to-rem(64);
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: px-to-rem(56);
+  }
+}
+
+.top-hero__content {
+  // SP でスクリム（::before）より手前に出す
+  position: relative;
+}
+
+.top-hero__eyebrow {
+  font-family: var(--FONT_GARAMOND);
+  font-style: italic;
+  font-size: px-to-rem(14);
+  letter-spacing: 0.16em;
+  color: var(--COLOR_WOOD);
+  margin-bottom: px-to-rem(20);
+
+  @include media-query($_range: below) {
+    color: var(--COLOR_GOLD_SOFT);
+  }
+
+  @include media-query {
+    font-size: px-to-rem(16);
+    margin-bottom: px-to-rem(28);
+  }
+}
+
+.top-hero__title {
+  margin: 0 0 px-to-rem(24);
+  font-size: px-to-rem(40);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+
+  @include media-query($_range: below) {
+    color: var(--COLOR_CREAM);
+  }
+
+  @include media-query {
+    margin-bottom: px-to-rem(32);
+    font-size: px-to-rem(72);
+  }
+}
+
+.top-hero__body {
+  margin: 0 0 px-to-rem(32);
+  max-width: px-to-rem(400);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_INK_70);
+
+  @include media-query($_range: below) {
+    color: var(--COLOR_CREAM);
+  }
+
+  @include media-query {
+    margin-bottom: px-to-rem(40);
+    font-size: px-to-rem(15);
+    line-height: 2.35;
+  }
+}
+
+.top-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: px-to-rem(22);
+
+  // 暗い背景写真の上に載るため、SP はボタンをクリーム系に反転する
+  @include media-query($_range: below) {
+    .btn--fill {
+      background-color: var(--COLOR_CREAM);
+      color: var(--COLOR_INK);
+
+      @include hover {
+        background-color: var(--COLOR_GOLD);
+      }
+    }
+
+    .btn--text {
+      color: var(--COLOR_CREAM);
+      border-bottom-color: color-mix(in srgb, var(--COLOR_CREAM) 50%, transparent);
+
+      @include hover {
+        color: var(--COLOR_GOLD_SOFT);
+      }
+    }
+  }
+}
+
+.top-hero__media {
+  // SP はヒーロー自体の背景画像で全画面表示するため、画像ブロックは PC のみ
+  display: none;
+  background-image: url('../images/nagi/top-hero.jpg');
+  background-size: cover;
+  background-position: center;
+
+  @include media-query {
+    display: block;
+    // 560px を上限に、低い画面ではヘッダー + 上下パディングを引いた残りに収める
+    height: min(#{px-to-rem(560)}, calc(100svh - #{px-to-rem(190)}));
+  }
+}
+
+// Quote band
+// ---------------------------------------------------------------------------
+.top-quote {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: 0 px-to-rem(20) px-to-rem(56);
+
+  @include media-query {
+    padding: 0 px-to-rem(56) px-to-rem(100);
+  }
+}
+
+.top-quote__inner {
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 14%, transparent);
+  padding-top: px-to-rem(40);
+  display: flex;
+  justify-content: center;
+
+  @include media-query {
+    padding-top: px-to-rem(60);
+  }
+}
+
+.top-quote__text {
+  margin: 0;
+  font-size: px-to-rem(19);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  text-align: center;
+  max-width: px-to-rem(600);
+
+  @include media-query {
+    font-size: px-to-rem(28);
+    line-height: 2;
+    letter-spacing: 0.1em;
+  }
+}
+
+// Concept band（濃色）
+// ---------------------------------------------------------------------------
+.top-concept {
+  padding-block: px-to-rem(64);
+
+  @include media-query {
+    padding-block: px-to-rem(104);
+  }
+}
+
+.top-concept__grid {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding-inline: px-to-rem(20);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(36);
+  align-items: center;
+
+  @include media-query {
+    padding-inline: px-to-rem(56);
+    grid-template-columns: 1fr 1.1fr;
+    gap: px-to-rem(64);
+  }
+}
+
+.top-concept__label {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(12);
+  letter-spacing: 0.36em;
+  color: var(--COLOR_GOLD);
+  margin-bottom: px-to-rem(20);
+
+  @include media-query {
+    margin-bottom: px-to-rem(24);
+  }
+}
+
+.top-concept__title {
+  margin: 0;
+  color: var(--COLOR_CREAM);
+  font-size: px-to-rem(28);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+
+  @include media-query {
+    font-size: px-to-rem(40);
+  }
+}
+
+.top-concept__copy {
+  border-left: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_CREAM) 20%, transparent);
+  padding-left: px-to-rem(24);
+
+  @include media-query {
+    padding-left: px-to-rem(34);
+  }
+}
+
+.top-concept__copy p {
+  margin: 0 0 px-to-rem(20);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_CREAM_70);
+
+  @include media-query {
+    font-size: px-to-rem(15);
+    line-height: 2.3;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Features（画像とテキストの交互配置）
+// ---------------------------------------------------------------------------
+.top-features {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(64) px-to-rem(20);
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(56);
+
+  @include media-query {
+    padding: px-to-rem(110) px-to-rem(56);
+    gap: px-to-rem(90);
+  }
+}
+
+.top-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(28);
+  align-items: center;
+
+  @include media-query {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: px-to-rem(56);
+  }
+
+  &--reverse {
+    @include media-query {
+      grid-template-columns: 1.05fr 0.95fr;
+
+      .top-feature__media {
+        order: 2;
+      }
+
+      .top-feature__body {
+        order: 1;
+      }
+    }
+  }
+}
+
+.top-feature__media {
+  height: px-to-rem(220);
+  background-size: cover;
+  background-position: center;
+
+  @include media-query {
+    height: px-to-rem(340);
+  }
+
+  &--water {
+    background-image: url('../images/nagi/top-water.jpg');
+  }
+
+  &--air {
+    background-image: url('../images/nagi/top-air.jpg');
+  }
+}
+
+.top-feature__eyebrow {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(12);
+  letter-spacing: 0.34em;
+  color: var(--COLOR_WOOD);
+  margin-bottom: px-to-rem(14);
+
+  @include media-query {
+    font-size: px-to-rem(13);
+    margin-bottom: px-to-rem(16);
+  }
+}
+
+.top-feature__title {
+  margin: 0 0 px-to-rem(16);
+  font-size: px-to-rem(24);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  @include media-query {
+    margin-bottom: px-to-rem(18);
+    font-size: px-to-rem(32);
+  }
+}
+
+.top-feature__text {
+  margin: 0;
+  max-width: px-to-rem(420);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_INK_70);
+
+  @include media-query {
+    font-size: px-to-rem(15);
+    line-height: 2.3;
+  }
+}
+
+// Ritual band（砂色）
+// ---------------------------------------------------------------------------
+.top-ritual {
+  padding-block: px-to-rem(64);
+
+  @include media-query {
+    padding-block: px-to-rem(100);
+  }
+}
+
+.top-ritual__inner {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding-inline: px-to-rem(20);
+
+  @include media-query {
+    padding-inline: px-to-rem(56);
+  }
+}
+
+.top-ritual__head {
+  text-align: center;
+  margin-bottom: px-to-rem(44);
+
+  @include media-query {
+    margin-bottom: px-to-rem(64);
+  }
+}
+
+.top-ritual__label {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(12);
+  letter-spacing: 0.36em;
+  color: var(--COLOR_WOOD);
+  margin-bottom: px-to-rem(14);
+
+  @include media-query {
+    font-size: px-to-rem(13);
+    margin-bottom: px-to-rem(18);
+  }
+}
+
+.top-ritual__title {
+  margin: 0;
+  font-size: px-to-rem(24);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+
+  @include media-query {
+    font-size: px-to-rem(34);
+  }
+}
+
+.top-ritual__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(36);
+
+  @include media-query {
+    grid-template-columns: repeat(3, 1fr);
+    gap: px-to-rem(40);
+  }
+}
+
+.top-ritual__item {
+  text-align: center;
+}
+
+.top-ritual__num {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(40);
+  line-height: 1;
+  color: var(--COLOR_WOOD);
+  margin-bottom: px-to-rem(16);
+
+  @include media-query {
+    font-size: px-to-rem(46);
+    margin-bottom: px-to-rem(18);
+  }
+}
+
+.top-ritual__item-title {
+  margin: 0 0 px-to-rem(12);
+  font-size: px-to-rem(18);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+
+  @include media-query {
+    font-size: px-to-rem(20);
+  }
+}
+
+.top-ritual__item-text {
+  margin: 0;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_INK_60);
+}
+
+// CTA band
+// ---------------------------------------------------------------------------
+.top-cta {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(64) px-to-rem(20);
+
+  @include media-query {
+    padding: px-to-rem(110) px-to-rem(56);
+  }
+}
+
+.top-cta__inner {
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM);
+  padding: px-to-rem(48) px-to-rem(32);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: px-to-rem(28);
+
+  @include media-query {
+    padding: px-to-rem(74) px-to-rem(64);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+.top-cta__title {
+  font-size: px-to-rem(22);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: px-to-rem(14);
+
+  @include media-query {
+    font-size: px-to-rem(30);
+  }
+}
+
+.top-cta__note {
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--COLOR_CREAM) 65%, transparent);
+
+  @include media-query {
+    font-size: px-to-rem(14);
+  }
+}

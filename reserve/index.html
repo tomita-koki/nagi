@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="/asset/css/style.css">
+
+  <title>予約｜凪 -NAGI-</title>
+  <meta name="description" content="完全予約制・一日六組まで。ご希望のプランと日時をお選びください。凪 -NAGI- の予約フォームです。">
+  <link rel="canonical" href="https://nagi-sauna.example.com/reserve/">
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="凪 -NAGI-">
+  <meta property="og:title" content="予約｜凪 -NAGI-">
+  <meta property="og:description" content="完全予約制・一日六組まで。ご希望のプランと日時をお選びください。">
+  <meta property="og:url" content="https://nagi-sauna.example.com/reserve/">
+  <meta property="og:image" content="https://nagi-sauna.example.com/asset/images/nagi/top-hero.jpg">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="予約｜凪 -NAGI-">
+  <meta name="twitter:description" content="完全予約制・一日六組まで。ご希望のプランと日時をお選びください。">
+  <meta name="twitter:image" content="https://nagi-sauna.example.com/asset/images/nagi/top-hero.jpg">
+</head>
+<body>
+  <!-- Nav -->
+  <header class="nav">
+    <div class="nav__bar">
+      <a href="/" class="nav__brand">
+        <span class="nav__brand-mark">凪</span>
+        <span class="nav__brand-en">NAGI</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="nav__menu" id="global-nav">
+        <a href="/spa/" class="nav__link">設備</a>
+        <a href="/plan/" class="nav__link">料金</a>
+        <a href="/access/" class="nav__link">アクセス</a>
+        <a href="/reserve/" class="nav__cta" aria-current="page">予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page hero -->
+    <div class="page-hero reveal">
+      <p class="page-hero__eyebrow">reservation</p>
+      <h1 class="page-hero__title">予約</h1>
+      <p class="page-hero__lead">完全予約制・一日六組まで。ご希望のプランと日時をお選びください。</p>
+    </div>
+
+    <div class="reserve-layout" data-reserve>
+      <!-- Form column -->
+      <div data-reserve-form>
+        <!-- 01 plan -->
+        <div class="reserve-step">
+          <div class="reserve-step__head">
+            <span class="reserve-step__num">01</span>
+            <span class="reserve-step__title">プランを選ぶ</span>
+          </div>
+          <div class="reserve-plans" data-plan-list>
+            <div class="reserve-plan" data-plan-id="day" data-plan-name="日帰りサウナ" data-plan-unit="6800" data-plan-per="person" role="button" tabindex="0" aria-pressed="false">
+              <div class="reserve-plan__info">
+                <span class="reserve-plan__name">日帰りサウナ</span>
+                <span class="reserve-plan__note">90分入替・共用</span>
+              </div>
+              <span class="reserve-plan__price">¥6,800</span>
+            </div>
+            <div class="reserve-plan is-selected" data-plan-id="half" data-plan-name="半日リトリート" data-plan-unit="12000" data-plan-per="person" role="button" tabindex="0" aria-pressed="true">
+              <div class="reserve-plan__info">
+                <span class="reserve-plan__name">半日リトリート</span>
+                <span class="reserve-plan__note">3時間貸切 + サウナ飯</span>
+              </div>
+              <span class="reserve-plan__price">¥12,000</span>
+            </div>
+            <div class="reserve-plan" data-plan-id="priv" data-plan-name="一棟貸し" data-plan-unit="48000" data-plan-per="group" role="button" tabindex="0" aria-pressed="false">
+              <div class="reserve-plan__info">
+                <span class="reserve-plan__name">一棟貸し</span>
+                <span class="reserve-plan__note">1日1組・最大6名</span>
+              </div>
+              <span class="reserve-plan__price">¥48,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 date & time -->
+        <div class="reserve-step">
+          <div class="reserve-step__head">
+            <span class="reserve-step__num">02</span>
+            <span class="reserve-step__title">日付と時間</span>
+          </div>
+          <label class="u-sr-only" for="reserve-date">日付</label>
+          <input type="date" id="reserve-date" class="reserve-date" data-date-input>
+          <div class="reserve-slots" data-slot-list>
+            <div class="reserve-slot" data-slot-id="s1" data-slot-label="09:00" role="button" tabindex="0" aria-pressed="false">09:00</div>
+            <div class="reserve-slot" data-slot-id="s2" data-slot-label="11:00" role="button" tabindex="0" aria-pressed="false">11:00</div>
+            <div class="reserve-slot" data-slot-id="s3" data-slot-label="13:00" role="button" tabindex="0" aria-pressed="false">13:00</div>
+            <div class="reserve-slot" data-slot-id="s4" data-slot-label="15:00" role="button" tabindex="0" aria-pressed="false">15:00</div>
+            <div class="reserve-slot" data-slot-id="s5" data-slot-label="17:00" role="button" tabindex="0" aria-pressed="false">17:00</div>
+            <div class="reserve-slot" data-slot-id="s6" data-slot-label="19:00" role="button" tabindex="0" aria-pressed="false">19:00</div>
+          </div>
+        </div>
+
+        <!-- 03 people -->
+        <div class="reserve-step">
+          <div class="reserve-step__head">
+            <span class="reserve-step__num">03</span>
+            <span class="reserve-step__title">人数</span>
+          </div>
+          <div class="reserve-stepper">
+            <button type="button" class="reserve-stepper__btn" data-action="dec" aria-label="人数を減らす">−</button>
+            <p class="reserve-stepper__value"><span data-people-value>2</span><span class="reserve-stepper__unit"> 名</span></p>
+            <button type="button" class="reserve-stepper__btn" data-action="inc" aria-label="人数を増やす">＋</button>
+          </div>
+        </div>
+
+        <!-- 04 contact -->
+        <div class="reserve-step">
+          <div class="reserve-step__head">
+            <span class="reserve-step__num">04</span>
+            <span class="reserve-step__title">お客様情報</span>
+          </div>
+          <div class="reserve-fields">
+            <label class="u-sr-only" for="reserve-name">お名前</label>
+            <input type="text" id="reserve-name" class="reserve-input" placeholder="お名前" data-field="name">
+            <label class="u-sr-only" for="reserve-email">メールアドレス</label>
+            <input type="email" id="reserve-email" class="reserve-input" placeholder="メールアドレス" data-field="email">
+            <label class="u-sr-only" for="reserve-memo">ご要望（任意）</label>
+            <textarea id="reserve-memo" class="reserve-input" placeholder="ご要望（任意）" rows="3" data-field="memo"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation panel -->
+      <div class="reserve-confirm" data-reserve-confirm hidden>
+        <p class="reserve-confirm__eyebrow">thank you</p>
+        <h2 class="reserve-confirm__title">ご予約を<br>承りました。</h2>
+        <p class="reserve-confirm__text">確認のメールをお送りしました。前日18時まではマイページよりキャンセル可能です。森でお待ちしております。</p>
+        <p class="reserve-confirm__summary" data-summary-text></p>
+      </div>
+
+      <!-- Summary sidebar -->
+      <aside class="reserve-summary">
+        <p class="eyebrow-label reserve-summary__label">SUMMARY</p>
+        <div class="reserve-summary__rows">
+          <div class="reserve-summary__row">
+            <span class="reserve-summary__key">プラン</span>
+            <span class="reserve-summary__value" data-summary-plan>半日リトリート</span>
+          </div>
+          <div class="reserve-summary__row">
+            <span class="reserve-summary__key">日付</span>
+            <span class="reserve-summary__value" data-summary-date>—</span>
+          </div>
+          <div class="reserve-summary__row">
+            <span class="reserve-summary__key">時間</span>
+            <span class="reserve-summary__value" data-summary-slot>—</span>
+          </div>
+          <div class="reserve-summary__row">
+            <span class="reserve-summary__key">人数</span>
+            <span class="reserve-summary__value" data-summary-people>2 名</span>
+          </div>
+        </div>
+        <div class="reserve-summary__total">
+          <span class="reserve-summary__total-label">合計（目安）</span>
+          <span class="reserve-summary__total-value" data-summary-total>¥12,000</span>
+        </div>
+        <button type="button" class="reserve-summary__submit" data-submit-btn disabled>予約を確定する</button>
+        <p class="reserve-summary__note">※ 架空のサイトです。実際の予約は行われません。</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <div class="site-footer__logo">
+          <span class="site-footer__mark">凪</span>
+          <span class="site-footer__en">NAGI</span>
+        </div>
+        <p class="site-footer__tagline">山霧のサウナリトリート。<br>標高1,100mの森で、火と水と風をめぐる。完全予約制・一日六組。</p>
+      </div>
+      <div>
+        <p class="site-footer__label">SITEMAP</p>
+        <nav class="site-footer__links">
+          <a href="/spa/">設備</a>
+          <a href="/plan/">料金・プラン</a>
+          <a href="/access/">アクセス</a>
+          <a href="/reserve/">予約</a>
+        </nav>
+      </div>
+      <div>
+        <p class="site-footer__label">CONTACT</p>
+        <p class="site-footer__contact">長野県北佐久郡霧ヶ峰<br>森の沢 1100-2<br>0267-00-0000<br>9:00 – 21:00 / 不定休</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 NAGI SAUNA RETREAT</span>
+      <span>架空のサウナサイト / Fictional concept</span>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="/asset/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+@use '../_foundation/' as *;
+
+// Pricing / 料金・プラン
+// =============================================================================
+.plan-grid {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(12) px-to-rem(20) px-to-rem(24);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(24);
+
+  @include media-query {
+    padding: px-to-rem(24) px-to-rem(56) px-to-rem(30);
+    grid-template-columns: repeat(3, 1fr);
+    gap: px-to-rem(28);
+  }
+}
+
+.plan-card {
+  background-color: var(--COLOR_PAPER);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+  padding: px-to-rem(36) px-to-rem(28);
+  display: flex;
+  flex-direction: column;
+
+  @include media-query {
+    padding: px-to-rem(46) px-to-rem(40);
+  }
+}
+
+.plan-card--highlight {
+  background-color: var(--COLOR_INK);
+  border-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM);
+  position: relative;
+}
+
+.plan-card__badge {
+  position: absolute;
+  top: px-to-rem(24);
+  right: px-to-rem(24);
+  background-color: var(--COLOR_GOLD);
+  color: var(--COLOR_INK);
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(11);
+  letter-spacing: 0.18em;
+  padding: px-to-rem(5) px-to-rem(12);
+}
+
+.plan-card__eyebrow {
+  margin-bottom: px-to-rem(16);
+}
+
+.plan-card--highlight .plan-card__eyebrow {
+  color: var(--COLOR_GOLD_SOFT);
+}
+
+.plan-card__title {
+  margin: 0 0 px-to-rem(6);
+  font-size: px-to-rem(22);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  @include media-query {
+    font-size: px-to-rem(25);
+  }
+}
+
+.plan-card--highlight .plan-card__title {
+  color: var(--COLOR_CREAM);
+}
+
+.plan-card__note {
+  margin: 0 0 px-to-rem(24);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 1.9;
+  color: var(--COLOR_INK_45);
+
+  @include media-query {
+    margin-bottom: px-to-rem(26);
+  }
+}
+
+.plan-card--highlight .plan-card__note {
+  color: var(--COLOR_CREAM_70B);
+}
+
+.plan-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: px-to-rem(6);
+  margin-bottom: px-to-rem(28);
+}
+
+.plan-card__price-value {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(38);
+  font-weight: 500;
+
+  @include media-query {
+    font-size: px-to-rem(44);
+  }
+}
+
+.plan-card--highlight .plan-card__price-value {
+  color: #f5efe2;
+}
+
+.plan-card__price-unit {
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(13);
+  color: var(--COLOR_INK_45);
+}
+
+.plan-card--highlight .plan-card__price-unit {
+  color: var(--COLOR_CREAM_70B);
+}
+
+.plan-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(12);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 1.7;
+  color: var(--COLOR_INK_70);
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+  padding-top: px-to-rem(24);
+  margin-bottom: px-to-rem(32);
+}
+
+.plan-card--highlight .plan-card__features {
+  color: #d8d0c0;
+  border-top-color: color-mix(in srgb, var(--COLOR_CREAM) 18%, transparent);
+}
+
+.plan-card__cta {
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  border: px-to-rem(1) solid var(--COLOR_INK);
+  color: var(--COLOR_INK);
+  padding: px-to-rem(14);
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.12em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  @include hover {
+    background-color: var(--COLOR_INK);
+    color: var(--COLOR_CREAM_2);
+  }
+}
+
+.plan-card--highlight .plan-card__cta {
+  background-color: var(--COLOR_CREAM);
+  border-color: var(--COLOR_CREAM);
+  color: var(--COLOR_INK);
+
+  @include hover {
+    background-color: var(--COLOR_GOLD);
+    border-color: var(--COLOR_GOLD);
+    color: var(--COLOR_INK);
+  }
+}
+
+// オプション
+// ---------------------------------------------------------------------------
+.plan-options {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(48) px-to-rem(20) px-to-rem(24);
+
+  @include media-query {
+    padding: px-to-rem(70) px-to-rem(56) px-to-rem(30);
+  }
+}
+
+.plan-options__label {
+  margin-bottom: px-to-rem(22);
+
+  @include media-query {
+    margin-bottom: px-to-rem(30);
+  }
+}
+
+.plan-options__list {
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 14%, transparent);
+}
+
+.plan-options__row {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(6);
+  padding: px-to-rem(18) px-to-rem(4);
+  border-bottom: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+
+  @include media-query {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0;
+    padding: px-to-rem(22) px-to-rem(4);
+  }
+}
+
+.plan-options__name {
+  font-size: px-to-rem(16);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+
+  @include media-query {
+    font-size: px-to-rem(18);
+  }
+}
+
+.plan-options__desc {
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  color: var(--COLOR_INK_45);
+
+  @include media-query {
+    margin-left: px-to-rem(18);
+  }
+}
+
+.plan-options__price {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(20);
+
+  @include media-query {
+    font-size: px-to-rem(22);
+  }
+}
+
+// ご利用にあたって（砂色ノート）
+// ---------------------------------------------------------------------------
+.plan-notes {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(24) px-to-rem(20) px-to-rem(64);
+
+  @include media-query {
+    padding: px-to-rem(30) px-to-rem(56) px-to-rem(100);
+  }
+}
+
+.plan-notes__box {
+  background-color: var(--COLOR_SAND);
+  padding: px-to-rem(28) px-to-rem(24);
+
+  @include media-query {
+    padding: px-to-rem(40) px-to-rem(44);
+  }
+}
+
+.plan-notes__title {
+  font-family: var(--FONT_MINCHO);
+  font-weight: 600;
+  font-size: px-to-rem(15);
+  letter-spacing: 0.06em;
+  color: var(--COLOR_INK);
+  margin-bottom: px-to-rem(14);
+}
+
+.plan-notes__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(4);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_INK_60);
+}

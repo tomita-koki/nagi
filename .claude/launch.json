@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nagi-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["gulp"],
+      "port": 3000
+    }
+  ]
+}

@@ -31,8 +31,8 @@ function watchTask() {
   // SCSSファイルの監視
   watch("_dev/scss/**/*.scss", cssSass);
 
-  // HTMLファイルの監視（ルートの index.html を含む）
-  watch("*.html").on("change", browserSync.reload);
+  // HTMLファイルの監視（/spa/index.html などのディレクトリ配下も含む）
+  watch(["*.html", "*/index.html"]).on("change", browserSync.reload);
 
   // JavaScriptファイルの監視
   watch("asset/js/**/*.js").on("change", browserSync.reload);

@@ -57,14 +57,21 @@ html {
 // Sections
 // ===============================================
 body {
-  color: var(--COLOR_FONT);
-  font-family: var(--FONT_FAMILY);
+  color: var(--COLOR_INK_70);
+  background-color: var(--COLOR_WASHI);
+  font-family: var(--FONT_GOTHIC);
   font-feature-settings: 'palt';
+  font-weight: 300;
   font-size: var(--FONT_SIZE);
   height: 100%;
-  line-height: var(--LINE_HEIGHT);
+  line-height: 2.1;
   overflow-x: hidden;
   margin: 0;
+}
+
+::selection {
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_WASHI);
 }
 
 h1,
@@ -73,31 +80,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: bold;
-}
-
-h1 {
-  font-size: px-to-rem(40);
-}
-
-h2 {
-  font-size: px-to-rem(32);
-}
-
-h3 {
-  font-size: px-to-rem(28);
-}
-
-h4 {
-  font-size: px-to-rem(24);
-}
-
-h5 {
-  font-size: px-to-rem(20);
-}
-
-h6 {
-  font-size: px-to-rem(16);
+  font-family: var(--FONT_MINCHO);
+  font-weight: 500;
+  color: var(--COLOR_INK);
 }
 
 // Text-level semantics
@@ -105,16 +90,16 @@ h6 {
 em,
 strong,
 b {
-  font-weight: bold;
+  font-weight: 500;
 }
 
 em {
   font-style: normal;
-  color: var(--COLOR_BRAND_PRIMARY);
+  color: var(--COLOR_WOOD);
 }
 
 strong {
-  color: var(--COLOR_ROLE_DANGER_DARK);
+  color: var(--COLOR_INK);
 }
 
 sub,

@@ -1,110 +1,177 @@
 @use '../_foundation/' as *;
 
-// セクション共通レイアウト
+// レイアウトコンテナ
 // =============================================================================
-.section {
-  position: relative;
-  padding-block: px-to-rem(128);
-  background-color: var(--COLOR_BG);
-  scroll-margin-top: px-to-rem(64);
-}
-
-.section__rule {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: px-to-rem(1);
-  background-color: var(--COLOR_BORDER);
-}
-
-// 中央寄せコンテナ
-// ---------------------------------------------------------------------------
 .l-inner {
   width: 100%;
-  max-width: px-to-rem(1280);
+  max-width: var(--WIDTH_CONTENT);
   margin-inline: auto;
-  padding-inline: px-to-rem(24);
+  padding-inline: px-to-rem(20);
 
   @include media-query {
-    padding-inline: px-to-rem(48);
+    padding-inline: px-to-rem(56);
   }
 }
 
-// アイブロウ（番号 —— ラベル）
-// ---------------------------------------------------------------------------
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: px-to-rem(12);
-  margin-bottom: px-to-rem(64);
+.l-inner--narrow {
+  max-width: var(--WIDTH_CONTENT_NARROW);
+}
+
+// 濃色 / 砂色の帯
+// =============================================================================
+.band--dark {
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM);
+}
+
+.band--sand {
+  background-color: var(--COLOR_SAND);
+}
+
+// ページ見出し（設備・料金・アクセス・予約 共通ヒーロー）
+// =============================================================================
+.page-hero {
+  max-width: var(--WIDTH_CONTENT);
+  margin-inline: auto;
+  padding: px-to-rem(56) px-to-rem(20) px-to-rem(40);
+  text-align: center;
+
+  @include media-query {
+    padding: px-to-rem(90) px-to-rem(56) px-to-rem(64);
+  }
+}
+
+.page-hero__eyebrow {
+  font-family: var(--FONT_GARAMOND);
+  font-style: italic;
   font-size: px-to-rem(14);
-  font-weight: 400; // h2 にしてもラベルの見た目は変えない
-}
-
-.eyebrow__num {
-  font-family: var(--FONT_MONO);
-  color: var(--COLOR_ACCENT);
-}
-
-.eyebrow__dash {
-  font-family: var(--FONT_MONO);
-  color: var(--COLOR_BORDER);
-}
-
-.eyebrow__label {
-  font-family: var(--FONT_EN);
-  color: color-mix(in srgb, var(--COLOR_DARK) 60%, transparent);
-}
-
-// 大きめリード文
-// ---------------------------------------------------------------------------
-.lead {
-  max-width: px-to-rem(768);
-  font-family: var(--FONT_JA);
-  font-size: px-to-rem(24);
-  line-height: 1.625;
-  color: var(--COLOR_DARK);
+  letter-spacing: 0.16em;
+  color: var(--COLOR_WOOD);
+  margin-bottom: px-to-rem(18);
 
   @include media-query {
-    font-size: px-to-rem(30);
+    font-size: px-to-rem(16);
+    margin-bottom: px-to-rem(22);
   }
 }
 
-// パネル（フロストカード）
-// ---------------------------------------------------------------------------
-.panel {
-  position: relative;
+.page-hero__title {
+  margin: 0 0 px-to-rem(20);
+  font-size: px-to-rem(36);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+
+  @include media-query {
+    margin-bottom: px-to-rem(24);
+    font-size: px-to-rem(54);
+  }
 }
 
-.panel__marker {
-  position: absolute;
-  top: px-to-rem(-12);
-  color: var(--COLOR_BORDER);
-  font-family: var(--FONT_MONO);
+.page-hero__lead {
+  margin: 0 auto;
+  max-width: px-to-rem(520);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_INK_70);
+
+  @include media-query {
+    font-size: px-to-rem(15);
+    line-height: 2.3;
+  }
+}
+
+// セクション共通ラベル（Cormorant の英字ラベル）
+// =============================================================================
+.eyebrow-label {
+  font-family: var(--FONT_GARAMOND);
   font-size: px-to-rem(12);
+  letter-spacing: 0.32em;
+  color: var(--COLOR_WOOD);
 
-  &--left {
-    left: px-to-rem(-12);
-  }
-
-  &--right {
-    right: px-to-rem(-12);
+  @include media-query {
+    font-size: px-to-rem(13);
+    letter-spacing: 0.34em;
   }
 }
 
-.panel__body {
-  height: 100%;
-  padding: px-to-rem(40);
-  border: px-to-rem(1) solid var(--COLOR_BORDER);
-  border-radius: px-to-rem(8);
-  background-color: color-mix(in srgb, var(--COLOR_PRIMARY) 40%, transparent);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+// カード単位の小さな英字ラベル（スケールしない固定サイズ）
+// =============================================================================
+.card-label {
+  display: block;
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(12);
+  letter-spacing: 0.32em;
+  color: var(--COLOR_WOOD);
 }
 
-// アイコン（lucide 由来の線アイコン）
-// ---------------------------------------------------------------------------
-.icon {
-  flex-shrink: 0;
-  color: var(--COLOR_ACCENT);
+// ボタン
+// =============================================================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn--fill {
+  padding: px-to-rem(16) px-to-rem(38);
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM_2);
+
+  @include hover {
+    background-color: var(--COLOR_WOOD);
+  }
+}
+
+.btn--outline {
+  padding: px-to-rem(16) px-to-rem(40);
+  background-color: transparent;
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_CREAM) 50%, transparent);
+  color: var(--COLOR_CREAM);
+  font-size: px-to-rem(15);
+
+  @include hover {
+    background-color: var(--COLOR_WOOD);
+    border-color: var(--COLOR_WOOD);
+  }
+}
+
+.btn--text {
+  padding-bottom: px-to-rem(3);
+  border-bottom: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 40%, transparent);
+  color: var(--COLOR_INK_60);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.08em;
+
+  @include hover {
+    color: var(--COLOR_WOOD);
+  }
+}
+
+// リビール用アニメーションフック（GSAP ScrollTrigger）
+// =============================================================================
+.reveal {
+  will-change: transform, opacity;
+}
+
+// 視覚的に隠すがスクリーンリーダーには読ませるラベル
+// =============================================================================
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -1,0 +1,192 @@
+@use '../_foundation/' as *;
+
+// SiteNav（固定ヘッダー）
+// =============================================================================
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+
+  // backdrop-filter は疑似要素に分離する。.nav 自身に付けると position:fixed の
+  // .nav__menu（SPのフルスクリーンメニュー）の containing block が viewport ではなく
+  // .nav（バーの高さぶんしかない）になり、メニューの高さが潰れてしまうため。
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--COLOR_WASHI) 86%, transparent);
+    backdrop-filter: blur(px-to-rem(10));
+    -webkit-backdrop-filter: blur(px-to-rem(10));
+  }
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--HEIGHT_NAV);
+  padding-inline: px-to-rem(20);
+
+  @include media-query {
+    padding-inline: px-to-rem(56);
+  }
+}
+
+.nav__brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: px-to-rem(13);
+  text-decoration: none;
+  color: var(--COLOR_INK);
+}
+
+.nav__brand-mark {
+  font-family: var(--FONT_MINCHO);
+  font-size: px-to-rem(24);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+
+  @include media-query {
+    font-size: px-to-rem(26);
+  }
+}
+
+.nav__brand-en {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(11);
+  letter-spacing: 0.4em;
+  color: var(--COLOR_WOOD);
+}
+
+// ハンバーガーボタン（SPのみ表示）
+// ---------------------------------------------------------------------------
+.nav__toggle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: px-to-rem(5);
+  width: px-to-rem(40);
+  height: px-to-rem(40);
+  margin-right: px-to-rem(-8);
+
+  @include media-query {
+    display: none;
+  }
+}
+
+.nav__toggle-bar {
+  display: block;
+  width: px-to-rem(22);
+  height: px-to-rem(1.5);
+  background-color: var(--COLOR_INK);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav__toggle.is-open .nav__toggle-bar:nth-child(1) {
+  transform: translateY(px-to-rem(6.5)) rotate(45deg);
+}
+
+.nav__toggle.is-open .nav__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle.is-open .nav__toggle-bar:nth-child(3) {
+  transform: translateY(px-to-rem(-6.5)) rotate(-45deg);
+}
+
+// ナビ：SPはフルスクリーンメニュー、PCはインライン
+// ---------------------------------------------------------------------------
+.nav__menu {
+  position: fixed;
+  top: var(--HEIGHT_NAV);
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(4);
+  padding: px-to-rem(24) px-to-rem(20) px-to-rem(32);
+  overflow-y: auto;
+  background-color: var(--COLOR_WASHI);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(px-to-rem(-8));
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  @include media-query {
+    position: static;
+    inset: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: px-to-rem(34);
+    padding: 0;
+    overflow: visible;
+    background-color: transparent;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+}
+
+.nav__link {
+  padding-block: px-to-rem(16);
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(15);
+  letter-spacing: 0.1em;
+  color: var(--COLOR_INK_60);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  @include hover {
+    color: var(--COLOR_WOOD);
+  }
+
+  @include media-query {
+    padding-block: 0;
+    border-top: 0;
+    font-size: px-to-rem(13);
+  }
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: px-to-rem(20);
+  padding: px-to-rem(14) px-to-rem(26);
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM_2);
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+
+  @include hover {
+    background-color: var(--COLOR_WOOD);
+  }
+
+  @include media-query {
+    margin-top: 0;
+    padding: px-to-rem(11) px-to-rem(26);
+  }
+}
+
+// メニュー展開中は背面スクロールを止める
+body.is-nav-open {
+  overflow: hidden;
+}

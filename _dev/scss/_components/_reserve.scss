@@ -1,0 +1,448 @@
+@use '../_foundation/' as *;
+
+// Reservation / 予約
+// =============================================================================
+.reserve-layout {
+  max-width: var(--WIDTH_CONTENT_NARROW);
+  margin-inline: auto;
+  padding: px-to-rem(12) px-to-rem(20) px-to-rem(64);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: px-to-rem(40);
+  align-items: start;
+
+  @include media-query {
+    padding: px-to-rem(24) px-to-rem(56) px-to-rem(100);
+    grid-template-columns: 1.55fr 0.9fr;
+    gap: px-to-rem(48);
+  }
+}
+
+// ステップ共通
+// ---------------------------------------------------------------------------
+.reserve-step {
+  margin-bottom: px-to-rem(36);
+
+  @include media-query {
+    margin-bottom: px-to-rem(46);
+  }
+}
+
+.reserve-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: px-to-rem(14);
+  margin-bottom: px-to-rem(20);
+
+  @include media-query {
+    margin-bottom: px-to-rem(22);
+  }
+}
+
+.reserve-step__num {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(13);
+  letter-spacing: 0.3em;
+  color: var(--COLOR_WOOD);
+}
+
+.reserve-step__title {
+  font-size: px-to-rem(16);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+
+  @include media-query {
+    font-size: px-to-rem(17);
+  }
+}
+
+// 01 プラン
+// ---------------------------------------------------------------------------
+.reserve-plans {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(12);
+}
+
+.reserve-plan {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: px-to-rem(16);
+  padding: px-to-rem(18) px-to-rem(20);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 16%, transparent);
+  background-color: var(--COLOR_PAPER);
+  color: var(--COLOR_INK);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  @include media-query {
+    padding: px-to-rem(20) px-to-rem(24);
+  }
+
+  &.is-selected {
+    border-color: var(--COLOR_INK);
+    background-color: var(--COLOR_INK);
+    color: var(--COLOR_CREAM_2);
+  }
+}
+
+.reserve-plan__info {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(5);
+}
+
+.reserve-plan__name {
+  font-size: px-to-rem(15);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  @include media-query {
+    font-size: px-to-rem(16);
+  }
+}
+
+.reserve-plan__note {
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(12);
+  color: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+.reserve-plan__price {
+  flex-shrink: 0;
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(22);
+
+  @include media-query {
+    font-size: px-to-rem(24);
+  }
+}
+
+// 02 日付と時間
+// ---------------------------------------------------------------------------
+.reserve-date {
+  width: 100%;
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(15);
+  color: var(--COLOR_INK);
+  background-color: var(--COLOR_PAPER);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 18%, transparent);
+  padding: px-to-rem(14) px-to-rem(16);
+  margin-bottom: px-to-rem(16);
+
+  @include media-query {
+    padding: px-to-rem(15) px-to-rem(18);
+    margin-bottom: px-to-rem(18);
+  }
+}
+
+.reserve-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: px-to-rem(10);
+}
+
+.reserve-slot {
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.06em;
+  padding: px-to-rem(11) px-to-rem(20);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 20%, transparent);
+  background-color: transparent;
+  color: var(--COLOR_INK_55);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &.is-selected {
+    border-color: var(--COLOR_INK);
+    background-color: var(--COLOR_INK);
+    color: var(--COLOR_CREAM_2);
+  }
+}
+
+// 03 人数
+// ---------------------------------------------------------------------------
+.reserve-stepper {
+  display: flex;
+  align-items: center;
+  gap: px-to-rem(20);
+
+  @include media-query {
+    gap: px-to-rem(24);
+  }
+}
+
+.reserve-stepper__btn {
+  width: px-to-rem(46);
+  height: px-to-rem(46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 30%, transparent);
+  background-color: transparent;
+  font-size: px-to-rem(20);
+  color: var(--COLOR_INK);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  @include media-query {
+    width: px-to-rem(48);
+    height: px-to-rem(48);
+    font-size: px-to-rem(22);
+  }
+
+  @include hover {
+    background-color: var(--COLOR_INK);
+    color: var(--COLOR_CREAM_2);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+
+    @include hover {
+      background-color: transparent;
+      color: var(--COLOR_INK);
+    }
+  }
+}
+
+.reserve-stepper__value {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(28);
+  min-width: px-to-rem(60);
+  text-align: center;
+
+  @include media-query {
+    font-size: px-to-rem(32);
+    min-width: px-to-rem(64);
+  }
+}
+
+.reserve-stepper__unit {
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  color: var(--COLOR_INK_45);
+
+  @include media-query {
+    font-size: px-to-rem(15);
+  }
+}
+
+// 04 お客様情報
+// ---------------------------------------------------------------------------
+.reserve-fields {
+  display: flex;
+  flex-direction: column;
+  gap: px-to-rem(16);
+}
+
+.reserve-input {
+  width: 100%;
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(15);
+  color: var(--COLOR_INK);
+  background-color: var(--COLOR_PAPER);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 18%, transparent);
+  padding: px-to-rem(14) px-to-rem(16);
+
+  @include media-query {
+    padding: px-to-rem(15) px-to-rem(18);
+  }
+
+  &::placeholder {
+    color: #a8a092;
+  }
+}
+
+textarea.reserve-input {
+  resize: vertical;
+}
+
+// 確認パネル
+// ---------------------------------------------------------------------------
+.reserve-confirm {
+  background-color: var(--COLOR_INK);
+  color: var(--COLOR_CREAM);
+  padding: px-to-rem(44) px-to-rem(28);
+  min-height: px-to-rem(360);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @include media-query {
+    padding: px-to-rem(64) px-to-rem(56);
+    min-height: px-to-rem(480);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.reserve-confirm__eyebrow {
+  font-family: var(--FONT_GARAMOND);
+  font-style: italic;
+  font-size: px-to-rem(15);
+  letter-spacing: 0.14em;
+  color: var(--COLOR_GOLD_SOFT);
+  margin-bottom: px-to-rem(18);
+
+  @include media-query {
+    font-size: px-to-rem(17);
+    margin-bottom: px-to-rem(22);
+  }
+}
+
+.reserve-confirm__title {
+  margin: 0 0 px-to-rem(20);
+  color: var(--COLOR_CREAM);
+  font-size: px-to-rem(26);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+
+  @include media-query {
+    margin-bottom: px-to-rem(22);
+    font-size: px-to-rem(34);
+  }
+}
+
+.reserve-confirm__text {
+  margin: 0 0 px-to-rem(26);
+  max-width: px-to-rem(380);
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(14);
+  line-height: 2.1;
+  color: var(--COLOR_CREAM_70);
+
+  @include media-query {
+    margin-bottom: px-to-rem(30);
+  }
+}
+
+.reserve-confirm__summary {
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  line-height: 2;
+  color: var(--COLOR_CREAM_70B);
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_CREAM) 18%, transparent);
+  padding-top: px-to-rem(24);
+}
+
+// サマリーサイドバー
+// ---------------------------------------------------------------------------
+.reserve-summary {
+  background-color: var(--COLOR_PAPER);
+  border: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 12%, transparent);
+  padding: px-to-rem(28) px-to-rem(24);
+
+  @include media-query {
+    position: sticky;
+    top: px-to-rem(96);
+    padding: px-to-rem(36) px-to-rem(34);
+  }
+}
+
+.reserve-summary__label {
+  margin-bottom: px-to-rem(20);
+
+  @include media-query {
+    margin-bottom: px-to-rem(24);
+  }
+}
+
+.reserve-summary__rows {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(13);
+  color: var(--COLOR_INK_55);
+}
+
+.reserve-summary__row {
+  display: flex;
+  justify-content: space-between;
+  padding: px-to-rem(14) 0;
+  border-bottom: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 10%, transparent);
+}
+
+.reserve-summary__key {
+  color: var(--COLOR_WOOD);
+}
+
+.reserve-summary__value {
+  font-weight: 400;
+  color: var(--COLOR_INK);
+}
+
+.reserve-summary__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: px-to-rem(20);
+  padding-top: px-to-rem(20);
+  border-top: px-to-rem(1) solid color-mix(in srgb, var(--COLOR_INK) 18%, transparent);
+
+  @include media-query {
+    margin-top: px-to-rem(24);
+    padding-top: px-to-rem(22);
+  }
+}
+
+.reserve-summary__total-label {
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(13);
+  color: var(--COLOR_INK_45);
+}
+
+.reserve-summary__total-value {
+  font-family: var(--FONT_GARAMOND);
+  font-size: px-to-rem(26);
+  font-weight: 500;
+
+  @include media-query {
+    font-size: px-to-rem(30);
+  }
+}
+
+.reserve-summary__submit {
+  width: 100%;
+  margin-top: px-to-rem(22);
+  padding: px-to-rem(16);
+  text-align: center;
+  font-family: var(--FONT_GOTHIC);
+  font-size: px-to-rem(14);
+  letter-spacing: 0.14em;
+  border: 0;
+  background-color: #d8d2c4;
+  color: #8a8170;
+  cursor: not-allowed;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  @include media-query {
+    margin-top: px-to-rem(26);
+  }
+
+  &.is-ready {
+    background-color: var(--COLOR_INK);
+    color: var(--COLOR_CREAM_2);
+    cursor: pointer;
+  }
+}
+
+.reserve-summary__note {
+  margin: px-to-rem(16) 0 0;
+  font-family: var(--FONT_GOTHIC);
+  font-weight: 300;
+  font-size: px-to-rem(11);
+  line-height: 1.8;
+  color: #8a8170;
+  text-align: center;
+}

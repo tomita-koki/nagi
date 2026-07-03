@@ -1,245 +1,9 @@
 // =============================================================================
-// お問い合わせフォーム（モック送信）
-// 実際の送信処理はないため、送信時に完了表示へ切り替え、数秒後に元へ戻す。
-// =============================================================================
-function initContactForm() {
-  const form = document.querySelector('[data-contact-form]');
-  const success = document.querySelector('[data-contact-success]');
-
-  if (!form || !success) return;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    form.hidden = true;
-    success.hidden = false;
-
-    window.setTimeout(() => {
-      form.reset();
-      success.hidden = true;
-      form.hidden = false;
-    }, 3000);
-  });
-}
-
-// =============================================================================
-// First View 登場アニメーション（GSAP）
-// 各要素を下から順にフェードアップし、見出しはタイプライター表示にする。
-// =============================================================================
-function initFvAnimation() {
-  const fv = document.querySelector('.fv');
-
-  // GSAP 未読み込み、または FV が無ければ何もしない
-  if (!fv || !window.gsap) return;
-
-  // モーション抑制設定時はアニメーションさせず、最初から全表示にする
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // 見出しの各行テキストを退避してから空にする（タイピング用）
-  const lines = Array.prototype.slice.call(fv.querySelectorAll('.fv__title-line'));
-  const texts = lines.map((el) => el.textContent);
-  lines.forEach((el) => { el.textContent = ''; });
-
-  const tl = gsap.timeline();
-
-  // まず FV コンテンツ全体をフェードインさせる
-  tl.from(fv.querySelector('.fv__content'), {
-    opacity: 0,
-    y: 24,
-    duration: 0.8,
-    ease: 'power2.out',
-  });
-
-  // フェードのあとに見出しを1行ずつタイピング表示する
-  lines.forEach((el, idx) => {
-    const text = texts[idx];
-    const counter = { i: 0 };
-    tl.to(counter, {
-      i: text.length,
-      duration: Math.max(0.3, text.length * 0.09),
-      ease: 'none',
-      onUpdate: () => { el.textContent = text.slice(0, Math.round(counter.i)); },
-    }, idx === 0 ? '>+0.1' : '>+0.15');
-  });
-}
-
-// =============================================================================
-// First View 背景アニメーション（GSAP）
-// グリッドの低速ドリフト + コンステレーション + カーソル追従スポットライト。
-// =============================================================================
-function initFvBackground() {
-  const fv = document.querySelector('.fv');
-
-  if (!fv || !window.gsap) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const lines = fv.querySelector('.fv__grid-lines');
-  const canvas = fv.querySelector('.fv__grid-nodes');
-  const spot = fv.querySelector('.fv__spot');
-
-  // グリッドの低速ドリフト（640px = 32px グリッドの整数倍でシームレス）
-  if (lines) {
-    gsap.fromTo(
-      lines,
-      { backgroundPosition: '0px 0px' },
-      { backgroundPosition: '640px 640px', duration: 60, ease: 'none', repeat: -1 }
-    );
-  }
-
-  // コンステレーション（canvas）: 浮遊する点を近いものどうし線で結ぶ
-  const grid = fv.querySelector('.fv__grid');
-  if (canvas && canvas.getContext && grid) {
-    const ctx = canvas.getContext('2d');
-    const accent = getComputedStyle(document.documentElement)
-      .getPropertyValue('--COLOR_ACCENT').trim() || '#3538CD';
-    const LINK = 130;
-    let w = 0;
-    let h = 0;
-    let parts = [];
-
-    const build = () => {
-      const rect = grid.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      w = rect.width;
-      h = rect.height;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // 面積に応じて点の数を決める（最小24・最大72）
-      const count = Math.min(72, Math.max(24, Math.round((w * h) / 20000)));
-      parts = [];
-      for (let i = 0; i < count; i += 1) {
-        parts.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-        });
-      }
-    };
-
-    const frame = () => {
-      ctx.clearRect(0, 0, w, h);
-
-      for (let i = 0; i < parts.length; i += 1) {
-        const p = parts[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-      }
-
-      // 近い点どうしを線で結ぶ
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1;
-      for (let a = 0; a < parts.length; a += 1) {
-        for (let b = a + 1; b < parts.length; b += 1) {
-          const dx = parts[a].x - parts[b].x;
-          const dy = parts[a].y - parts[b].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < LINK) {
-            ctx.globalAlpha = (1 - dist / LINK) * 0.3;
-            ctx.beginPath();
-            ctx.moveTo(parts[a].x, parts[a].y);
-            ctx.lineTo(parts[b].x, parts[b].y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // 点
-      ctx.globalAlpha = 0.55;
-      ctx.fillStyle = accent;
-      for (let i = 0; i < parts.length; i += 1) {
-        ctx.beginPath();
-        ctx.arc(parts[i].x, parts[i].y, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-      window.requestAnimationFrame(frame);
-    };
-
-    build();
-    window.addEventListener('resize', build);
-    window.requestAnimationFrame(frame);
-  }
-
-  // カーソル追従スポットライト（ホバー可能デバイスのみ）
-  if (spot && window.matchMedia('(hover: hover)').matches) {
-    fv.addEventListener('pointerenter', () => {
-      gsap.to(spot, { opacity: 1, duration: 0.5 });
-    });
-    fv.addEventListener('pointerleave', () => {
-      gsap.to(spot, { opacity: 0, duration: 0.5 });
-    });
-    fv.addEventListener('pointermove', (event) => {
-      const rect = fv.getBoundingClientRect();
-      gsap.to(spot, {
-        left: event.clientX - rect.left,
-        top: event.clientY - rect.top,
-        duration: 0.5,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-    });
-  }
-}
-
-// =============================================================================
-// スクロール連動フェードアップ（GSAP ScrollTrigger）
-// 各セクションが画面下から入ってくる際に、中の要素を順にフェードアップする。
-// =============================================================================
-function initScrollReveal() {
-  if (!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  // モーション抑制設定時はアニメーションさせない（最初から全表示）
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // 各セクション：l-inner 内の各ブロックを少しずつずらして登場
-  gsap.utils.toArray('main .section').forEach((section) => {
-    const inner = section.querySelector('.l-inner');
-    const targets = inner ? Array.prototype.slice.call(inner.children) : [section];
-
-    gsap.from(targets, {
-      opacity: 0,
-      y: 40,
-      duration: 0.8,
-      ease: 'power2.out',
-      stagger: 0.12,
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 80%',
-        once: true,
-      },
-    });
-  });
-
-  // フッター
-  const footer = document.querySelector('.footer');
-  if (footer) {
-    gsap.from(footer, {
-      opacity: 0,
-      y: 40,
-      duration: 0.8,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: footer,
-        start: 'top 90%',
-        once: true,
-      },
-    });
-  }
-}
-
-// =============================================================================
 // グローバルナビ（SPハンバーガーメニュー）
 // =============================================================================
 function initNav() {
-  const toggle = document.querySelector('.header__toggle');
-  const nav = document.querySelector('.header__nav');
+  const toggle = document.querySelector('.nav__toggle');
+  const nav = document.querySelector('.nav__menu');
 
   if (!toggle || !nav) return;
 
@@ -266,10 +30,172 @@ function initNav() {
   });
 }
 
+// =============================================================================
+// 予約フォーム（状態管理・モック送信）
+// プラン/日付/時間/人数/連絡先を state として保持し、変更のたびにサマリーと
+// 送信ボタンの有効・無効を再計算する。実際の送信処理は行わず、確認パネルに
+// 差し替えるだけのモック。
+// =============================================================================
+function initReserveForm() {
+  const root = document.querySelector('[data-reserve]');
+  if (!root) return;
+
+  const form = root.querySelector('[data-reserve-form]');
+  const confirmPanel = root.querySelector('[data-reserve-confirm]');
+  const planEls = Array.prototype.slice.call(root.querySelectorAll('[data-plan-id]'));
+  const slotEls = Array.prototype.slice.call(root.querySelectorAll('[data-slot-id]'));
+  const dateInput = root.querySelector('[data-date-input]');
+  const peopleValueEl = root.querySelector('[data-people-value]');
+  const decBtn = root.querySelector('[data-action="dec"]');
+  const incBtn = root.querySelector('[data-action="inc"]');
+  const nameInput = root.querySelector('[data-field="name"]');
+  const emailInput = root.querySelector('[data-field="email"]');
+  const memoInput = root.querySelector('[data-field="memo"]');
+  const submitBtn = root.querySelector('[data-submit-btn]');
+
+  const summaryPlanEl = root.querySelector('[data-summary-plan]');
+  const summaryDateEl = root.querySelector('[data-summary-date]');
+  const summarySlotEl = root.querySelector('[data-summary-slot]');
+  const summaryPeopleEl = root.querySelector('[data-summary-people]');
+  const summaryTotalEl = root.querySelector('[data-summary-total]');
+  const summaryTextEl = root.querySelector('[data-summary-text]');
+
+  const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  const selectedPlanEl = () => planEls.find((el) => el.dataset.planId === state.planId);
+  const selectedSlotEl = () => slotEls.find((el) => el.dataset.slotId === state.slotId);
+
+  const state = {
+    planId: (planEls.find((el) => el.classList.contains('is-selected')) || planEls[0] || {}).dataset
+      ? (planEls.find((el) => el.classList.contains('is-selected')) || planEls[0]).dataset.planId
+      : '',
+    slotId: '',
+    people: 2,
+    date: '',
+    name: '',
+    email: '',
+    memo: '',
+    submitted: false,
+  };
+
+  const yen = (n) => '¥' + n.toLocaleString('en-US');
+
+  const dateLabel = () => {
+    if (!state.date) return '—';
+    const d = new Date(state.date + 'T00:00:00');
+    if (Number.isNaN(d.getTime())) return '—';
+    return `${d.getMonth() + 1}月${d.getDate()}日 (${WEEKDAYS[d.getDay()]})`;
+  };
+
+  const total = () => {
+    const el = selectedPlanEl();
+    if (!el) return 0;
+    const unit = Number(el.dataset.planUnit);
+    return el.dataset.planPer === 'group' ? unit : unit * state.people;
+  };
+
+  const render = () => {
+    planEls.forEach((el) => {
+      const active = el.dataset.planId === state.planId;
+      el.classList.toggle('is-selected', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    slotEls.forEach((el) => {
+      const active = el.dataset.slotId === state.slotId;
+      el.classList.toggle('is-selected', active);
+      el.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (peopleValueEl) peopleValueEl.textContent = state.people;
+    if (decBtn) decBtn.disabled = state.people <= 1;
+    if (incBtn) incBtn.disabled = state.people >= 6;
+
+    const planEl = selectedPlanEl();
+    const slotEl = selectedSlotEl();
+    const planName = planEl ? planEl.dataset.planName : '—';
+    const slotLabel = slotEl ? slotEl.dataset.slotLabel : '—';
+
+    if (summaryPlanEl) summaryPlanEl.textContent = planName;
+    if (summaryDateEl) summaryDateEl.textContent = dateLabel();
+    if (summarySlotEl) summarySlotEl.textContent = slotLabel;
+    if (summaryPeopleEl) summaryPeopleEl.textContent = `${state.people} 名`;
+    if (summaryTotalEl) summaryTotalEl.textContent = yen(total());
+
+    const ready = Boolean(state.date && state.slotId && state.name && state.email) && !state.submitted;
+    if (submitBtn) {
+      submitBtn.disabled = !ready;
+      submitBtn.classList.toggle('is-ready', ready);
+    }
+
+    if (summaryTextEl) {
+      summaryTextEl.textContent = `${planName} ／ ${dateLabel()} ${slotLabel} ／ ${state.people}名 ／ 合計 ${yen(total())}（目安）`;
+    }
+  };
+
+  const bindChoice = (els, select) => {
+    els.forEach((el) => {
+      el.addEventListener('click', () => select(el));
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          select(el);
+        }
+      });
+    });
+  };
+
+  bindChoice(planEls, (el) => { state.planId = el.dataset.planId; render(); });
+  bindChoice(slotEls, (el) => { state.slotId = el.dataset.slotId; render(); });
+
+  if (decBtn) decBtn.addEventListener('click', () => { state.people = Math.max(1, state.people - 1); render(); });
+  if (incBtn) incBtn.addEventListener('click', () => { state.people = Math.min(6, state.people + 1); render(); });
+
+  if (dateInput) dateInput.addEventListener('change', (e) => { state.date = e.target.value; render(); });
+  if (nameInput) nameInput.addEventListener('input', (e) => { state.name = e.target.value; render(); });
+  if (emailInput) emailInput.addEventListener('input', (e) => { state.email = e.target.value; render(); });
+  if (memoInput) memoInput.addEventListener('input', (e) => { state.memo = e.target.value; });
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      if (submitBtn.disabled) return;
+      state.submitted = true;
+      render();
+      if (form) form.hidden = true;
+      if (confirmPanel) confirmPanel.hidden = false;
+    });
+  }
+
+  render();
+}
+
+// =============================================================================
+// スクロール連動フェードアップ（GSAP ScrollTrigger）
+// `.reveal` を付けた要素が画面下から入ってくる際にフェードアップさせる。
+// =============================================================================
+function initScrollReveal() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // モーション抑制設定時はアニメーションさせない（最初から全表示）
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  gsap.utils.toArray('.reveal').forEach((el) => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 32,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+      },
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
-  initContactForm();
-  initFvAnimation();
-  initFvBackground();
+  initReserveForm();
   initScrollReveal();
 });

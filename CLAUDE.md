@@ -1,6 +1,6 @@
-# koki-portfolio
+# nagi
 
-ポートフォリオサイト。Gulp + Sass で構築した静的サイト。
+サウナ紹介サイトœ。Gulp + Sass で構築した静的サイト。
 
 ## 技術スタック
 
