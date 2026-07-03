@@ -1,4 +1,4 @@
-name = "koki-portfolio"
+name = "nagi-sauna"
 compatibility_date = "2025-06-01"
 
 # 静的アセットのみを配信する Worker（dist の中身をそのまま公開）

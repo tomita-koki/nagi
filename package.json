@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.html",
   "scripts": {
-    "start": "npx gulp"
+    "start": "npx gulp",
+    "build": "npx sass _dev/scss/style.scss asset/css/style.css --no-source-map --style=compressed && rm -rf dist && mkdir -p dist && cp index.html dist/ && cp -R spa plan access reserve asset dist/",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "keywords": [],
   "author": "",
